@@ -1,0 +1,5432 @@
+{
+  "started_at": "2026-11-30T12:50:12.885307+00:00",
+  "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "versions": {
+    "fastmcp": "2.14.7",
+    "mavsdk": "4.0.6",
+    "mcp": "1.30.0",
+    "pymavlink": "2.4.49"
+  },
+  "binary_sha256": "4479a241cca5abb31d1d54a6baf93ab045256746d9709bcbd07a2f4c37f516e7",
+  "defaults_sha256": "5e01345b45d1c6190b28bece5638bbdd4cf1cce35e05bbbf480ab24d2b51aa0e",
+  "ardupilot_source_revision": "32f57526823a4e3e0155750ba69f8173c7e1dff7",
+  "mamba_base_revision": "77dfde61e12616c3cae35900b09eafaa54e45a6b",
+  "source_sha256": {
+    "src/mamba/connection.py": "e3efc17a7687ba77c17132b2a72cb3ce996353992526afb0206a0907672bf343",
+    "src/mamba/navigation.py": "72e24ec334597c0f1d17e6a3a815f382bc03ddaeac35d1106eda98874e12638c",
+    "src/mamba/participant.py": "0bc9dca4302109240e574a76cca6ad1c0129d851b85167f2643216d8d3e260f7",
+    "src/mamba/safety.py": "10516d099eaa61e197ccbca762e94200f1486e325b9e4b67791f43864852fe33",
+    "src/mamba/server.py": "1f1ff6301272d0e99cd53b68d4e0b3939d6b6c6daa6a0d30ebbd6a15cd647ab1",
+    "src/mamba/vehicle_data.py": "d8d58a50e80e70a26978bb8bb83226a4bec4234ee6f397e34489ad0b193cfbdf",
+    "config/navigation.sitl.toml": "fde04a0c1e8e173bebac1a3e854e923328c0126304c8451f2a8d81e0a2c87e5a",
+    "tests/simulation/validate_navigation.py": "0ebd95acdfafdf39c2e316bf0a15f338b0bb6da967749b1f387f5dcc275a367d",
+    "uv.lock": "e88346e119d6ea3e7cbff02a592a04ef5e42511c09827334e3755ec093cb7786",
+    "pyproject.toml": "e46c1828ac5af71b3d95622b2fb47cf7ca12a06877578f6653da856a5b3fc939"
+  },
+  "passed": true,
+  "simulator_command": [
+    "/home/m276186/ardupilot/build/sitl/bin/arducopter",
+    "--model",
+    "quad",
+    "--home",
+    "40,-74,125,0",
+    "--defaults",
+    "/home/m276186/ardupilot/Tools/autotest/default_params/copter.parm",
+    "--sysid",
+    "1",
+    "--instance",
+    "32",
+    "--serial0",
+    "udpclient:127.0.0.1:34831"
+  ],
+  "vehicle_config": "[vehicle]\nconnection_url = \"udpin://127.0.0.1:47678\"\nsystem_id = 1\n",
+  "navigation_profile": "# Explicit simulation-only opt-in. Use an isolated loopback SITL endpoint;\n# loopback does not prove that a physical vehicle is absent.\n[navigation]\npolicy = \"arducopter_sitl_v1\"\nenvironment = \"sitl\"\ntakeoff_min_altitude_m = 1.0\ntakeoff_max_altitude_m = 10.0\nmin_battery_percent = 20.0\ntelemetry_max_age_s = 3.0\nmin_command_interval_s = 1.0\ncommand_timeout_s = 10.0\n",
+  "observations": [
+    {
+      "label": "boot_ready",
+      "observed_at": "2026-11-30T12:50:16.028783+00:00",
+      "elapsed_s": 2.014,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:50:15.948464+00:00",
+          "monotonic": 2774.842782955,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 81,
+            "custom_mode": 0,
+            "system_status": 3,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:50:16.018376+00:00",
+          "monotonic": 2774.912674984,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 1
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:50:15.785364+00:00",
+          "monotonic": 2774.67966746,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 2869,
+            "lat": 0,
+            "lon": 0,
+            "alt": 0,
+            "relative_alt": 0,
+            "vx": 0,
+            "vy": 0,
+            "vz": 0,
+            "hdg": 1213
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:50:15.785572+00:00",
+          "monotonic": 2774.679883102,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979023,
+            "onboard_control_sensors_enabled": 1380031503,
+            "onboard_control_sensors_health": 1196530703,
+            "load": 0,
+            "voltage_battery": 12600,
+            "current_battery": 0,
+            "battery_remaining": 100,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:50:15.791236+00:00",
+          "monotonic": 2774.685534356,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 0,
+            "fix_type": 0,
+            "lat": 0,
+            "lon": 0,
+            "alt": 0,
+            "eph": 65535,
+            "epv": 65535,
+            "vel": 0,
+            "cog": 0,
+            "satellites_visible": 0,
+            "alt_ellipsoid": 0,
+            "h_acc": 0,
+            "v_acc": 0,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": null,
+        "HOME_POSITION": null
+      }
+    },
+    {
+      "label": "guided",
+      "observed_at": "2026-11-30T12:50:20.581552+00:00",
+      "elapsed_s": 0.101,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:50:20.481461+00:00",
+          "monotonic": 2779.375768382,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 89,
+            "custom_mode": 4,
+            "system_status": 3,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:50:20.027583+00:00",
+          "monotonic": 2778.921892941,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 1
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:50:20.534401+00:00",
+          "monotonic": 2779.428701599,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 7619,
+            "lat": 0,
+            "lon": 0,
+            "alt": 0,
+            "relative_alt": 0,
+            "vx": 0,
+            "vy": 0,
+            "vz": 0,
+            "hdg": 1213
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:50:20.534564+00:00",
+          "monotonic": 2779.428866924,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979023,
+            "onboard_control_sensors_enabled": 1380056079,
+            "onboard_control_sensors_health": 1196555279,
+            "load": 0,
+            "voltage_battery": 12600,
+            "current_battery": 0,
+            "battery_remaining": 100,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:50:20.545608+00:00",
+          "monotonic": 2779.439916178,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 0,
+            "fix_type": 0,
+            "lat": 0,
+            "lon": 0,
+            "alt": 0,
+            "eph": 65535,
+            "epv": 65535,
+            "vel": 0,
+            "cog": 0,
+            "satellites_visible": 0,
+            "alt_ellipsoid": 0,
+            "h_acc": 0,
+            "v_acc": 0,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:50:20.546240+00:00",
+          "monotonic": 2779.440540421,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 167,
+            "velocity_variance": 4.962566526955925e-05,
+            "pos_horiz_variance": 1.0136039236385841e-05,
+            "pos_vert_variance": 0.00154020544141531,
+            "compass_variance": 2.3544527721242048e-05,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": null
+      }
+    },
+    {
+      "label": "armed_ground",
+      "observed_at": "2026-11-30T12:50:59.013038+00:00",
+      "elapsed_s": 0.515,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:50:58.955383+00:00",
+          "monotonic": 2817.849695814,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 217,
+            "custom_mode": 4,
+            "system_status": 3,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:50:58.065975+00:00",
+          "monotonic": 2816.960285832,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 1
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:50:58.792003+00:00",
+          "monotonic": 2817.686301502,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 45869,
+            "lat": 399999999,
+            "lon": -739999999,
+            "alt": 125090,
+            "relative_alt": 0,
+            "vx": -1,
+            "vy": 1,
+            "vz": 0,
+            "hdg": 35811
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:50:58.792107+00:00",
+          "monotonic": 2817.686403847,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979055,
+            "onboard_control_sensors_enabled": 1398930479,
+            "onboard_control_sensors_health": 1467087919,
+            "load": 0,
+            "voltage_battery": 12600,
+            "current_battery": 0,
+            "battery_remaining": 100,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:50:58.798023+00:00",
+          "monotonic": 2817.692321084,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 45773000,
+            "fix_type": 6,
+            "lat": 400000000,
+            "lon": -740000000,
+            "alt": 125090,
+            "eph": 121,
+            "epv": 200,
+            "vel": 0,
+            "cog": 0,
+            "satellites_visible": 10,
+            "alt_ellipsoid": 125090,
+            "h_acc": 300,
+            "v_acc": 300,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:50:58.805086+00:00",
+          "monotonic": 2817.699388843,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 831,
+            "velocity_variance": 0.009203373454511166,
+            "pos_horiz_variance": 0.00438158493489027,
+            "pos_vert_variance": 5.069269718660507e-06,
+            "compass_variance": 0.023286445066332817,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": {
+          "received_at": "2026-11-30T12:50:58.491233+00:00",
+          "monotonic": 2817.385537132,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HOME_POSITION",
+            "latitude": 399999999,
+            "longitude": -739999999,
+            "altitude": 125090,
+            "x": -0.011131884530186653,
+            "y": 0.00852751825004816,
+            "z": -0.0,
+            "q": [
+              NaN,
+              NaN,
+              NaN,
+              NaN
+            ],
+            "approach_x": 0.0,
+            "approach_y": 0.0,
+            "approach_z": 0.0,
+            "time_usec": 45569265
+          }
+        }
+      }
+    },
+    {
+      "label": "explicit_disarm",
+      "observed_at": "2026-11-30T12:51:01.047880+00:00",
+      "elapsed_s": 0.922,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:51:00.955647+00:00",
+          "monotonic": 2819.849958587,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 89,
+            "custom_mode": 4,
+            "system_status": 3,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:51:00.480732+00:00",
+          "monotonic": 2819.375040721,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 1
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:51:00.790146+00:00",
+          "monotonic": 2819.684446876,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 47869,
+            "lat": 400000000,
+            "lon": -739999999,
+            "alt": 125090,
+            "relative_alt": 0,
+            "vx": 0,
+            "vy": 0,
+            "vz": 0,
+            "hdg": 35821
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:51:00.790334+00:00",
+          "monotonic": 2819.68463767,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979055,
+            "onboard_control_sensors_enabled": 1398930479,
+            "onboard_control_sensors_health": 1467087919,
+            "load": 0,
+            "voltage_battery": 12600,
+            "current_battery": 0,
+            "battery_remaining": 100,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:51:00.801289+00:00",
+          "monotonic": 2819.695596361,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 47773000,
+            "fix_type": 6,
+            "lat": 400000000,
+            "lon": -740000000,
+            "alt": 125090,
+            "eph": 121,
+            "epv": 200,
+            "vel": 0,
+            "cog": 0,
+            "satellites_visible": 10,
+            "alt_ellipsoid": 125090,
+            "h_acc": 300,
+            "v_acc": 300,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:51:00.802002+00:00",
+          "monotonic": 2819.696302489,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 831,
+            "velocity_variance": 0.00033882612478919327,
+            "pos_horiz_variance": 0.0019667556043714285,
+            "pos_vert_variance": 2.19925022975076e-05,
+            "compass_variance": 0.022324515506625175,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": {
+          "received_at": "2026-11-30T12:51:00.060985+00:00",
+          "monotonic": 2818.955289059,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HOME_POSITION",
+            "latitude": 399999999,
+            "longitude": -739999999,
+            "altitude": 125090,
+            "x": -0.011131884530186653,
+            "y": 0.00852751825004816,
+            "z": -0.0,
+            "q": [
+              NaN,
+              NaN,
+              NaN,
+              NaN
+            ],
+            "approach_x": 0.0,
+            "approach_y": 0.0,
+            "approach_z": 0.0,
+            "time_usec": 47139470
+          }
+        }
+      }
+    },
+    {
+      "label": "armed_for_takeoff",
+      "observed_at": "2026-11-30T12:51:04.984035+00:00",
+      "elapsed_s": 0.823,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:51:04.958548+00:00",
+          "monotonic": 2823.852870144,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 217,
+            "custom_mode": 4,
+            "system_status": 3,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:51:04.480275+00:00",
+          "monotonic": 2823.374584162,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 1
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:51:04.789878+00:00",
+          "monotonic": 2823.684179441,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 51869,
+            "lat": 400000000,
+            "lon": -739999999,
+            "alt": 125090,
+            "relative_alt": 0,
+            "vx": 0,
+            "vy": 0,
+            "vz": 0,
+            "hdg": 35842
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:51:04.794984+00:00",
+          "monotonic": 2823.689288929,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979055,
+            "onboard_control_sensors_enabled": 1398930479,
+            "onboard_control_sensors_health": 1467087919,
+            "load": 0,
+            "voltage_battery": 12600,
+            "current_battery": 0,
+            "battery_remaining": 100,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:51:04.801230+00:00",
+          "monotonic": 2823.69553606,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 51773000,
+            "fix_type": 6,
+            "lat": 400000000,
+            "lon": -740000000,
+            "alt": 125090,
+            "eph": 121,
+            "epv": 200,
+            "vel": 0,
+            "cog": 0,
+            "satellites_visible": 10,
+            "alt_ellipsoid": 125090,
+            "h_acc": 300,
+            "v_acc": 300,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:51:04.801981+00:00",
+          "monotonic": 2823.696281093,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 831,
+            "velocity_variance": 0.00428951159119606,
+            "pos_horiz_variance": 0.0015941360034048557,
+            "pos_vert_variance": 6.892708825034788e-06,
+            "compass_variance": 0.020872611552476883,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": {
+          "received_at": "2026-11-30T12:51:04.153954+00:00",
+          "monotonic": 2823.048257377,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HOME_POSITION",
+            "latitude": 400000000,
+            "longitude": -739999999,
+            "altitude": 125090,
+            "x": 0.0,
+            "y": 0.00852751825004816,
+            "z": -0.0,
+            "q": [
+              NaN,
+              NaN,
+              NaN,
+              NaN
+            ],
+            "approach_x": 0.0,
+            "approach_y": 0.0,
+            "approach_z": 0.0,
+            "time_usec": 51231999
+          }
+        }
+      }
+    },
+    {
+      "label": "takeoff_5m",
+      "observed_at": "2026-11-30T12:51:11.056843+00:00",
+      "elapsed_s": 4.958,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:51:10.958483+00:00",
+          "monotonic": 2829.852790342,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 217,
+            "custom_mode": 4,
+            "system_status": 4,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:51:10.486040+00:00",
+          "monotonic": 2829.380352987,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 3
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:51:11.041124+00:00",
+          "monotonic": 2829.935428138,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 58119,
+            "lat": 400000001,
+            "lon": -740000002,
+            "alt": 129790,
+            "relative_alt": 4702,
+            "vx": -1,
+            "vy": 1,
+            "vz": -85,
+            "hdg": 19
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:51:11.046044+00:00",
+          "monotonic": 2829.94035051,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979055,
+            "onboard_control_sensors_enabled": 1398930479,
+            "onboard_control_sensors_health": 1467087919,
+            "load": 0,
+            "voltage_battery": 12339,
+            "current_battery": 2604,
+            "battery_remaining": 98,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:51:10.801117+00:00",
+          "monotonic": 2829.695415839,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 57773000,
+            "fix_type": 6,
+            "lat": 400000002,
+            "lon": -740000003,
+            "alt": 129250,
+            "eph": 121,
+            "epv": 200,
+            "vel": 0,
+            "cog": 35727,
+            "satellites_visible": 10,
+            "alt_ellipsoid": 129250,
+            "h_acc": 300,
+            "v_acc": 300,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:51:10.801468+00:00",
+          "monotonic": 2829.695769424,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 831,
+            "velocity_variance": 0.012099453248083591,
+            "pos_horiz_variance": 0.0022678840905427933,
+            "pos_vert_variance": 0.0030539825093001127,
+            "compass_variance": 0.001650453545153141,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": {
+          "received_at": "2026-11-30T12:51:10.071556+00:00",
+          "monotonic": 2828.965857625,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HOME_POSITION",
+            "latitude": 400000000,
+            "longitude": -739999999,
+            "altitude": 125090,
+            "x": 0.0,
+            "y": 0.00852751825004816,
+            "z": -0.0,
+            "q": [
+              NaN,
+              NaN,
+              NaN,
+              NaN
+            ],
+            "approach_x": 0.0,
+            "approach_y": 0.0,
+            "approach_z": 0.0,
+            "time_usec": 57149631
+          }
+        }
+      }
+    },
+    {
+      "label": "landed_and_auto_disarmed",
+      "observed_at": "2026-11-30T12:51:26.055884+00:00",
+      "elapsed_s": 12.709,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:51:25.962716+00:00",
+          "monotonic": 2844.857031171,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 89,
+            "custom_mode": 9,
+            "system_status": 3,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:51:25.483647+00:00",
+          "monotonic": 2844.377963647,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 1
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:51:25.793200+00:00",
+          "monotonic": 2844.687501209,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 72869,
+            "lat": 400000002,
+            "lon": -740000002,
+            "alt": 125060,
+            "relative_alt": -25,
+            "vx": -1,
+            "vy": 1,
+            "vz": 0,
+            "hdg": 12
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:51:25.798474+00:00",
+          "monotonic": 2844.692777716,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979055,
+            "onboard_control_sensors_enabled": 1398930479,
+            "onboard_control_sensors_health": 1467087919,
+            "load": 0,
+            "voltage_battery": 12598,
+            "current_battery": 15,
+            "battery_remaining": 95,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:51:25.804387+00:00",
+          "monotonic": 2844.698688004,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 72773000,
+            "fix_type": 6,
+            "lat": 400000004,
+            "lon": -740000003,
+            "alt": 125090,
+            "eph": 121,
+            "epv": 200,
+            "vel": 0,
+            "cog": 30930,
+            "satellites_visible": 10,
+            "alt_ellipsoid": 125090,
+            "h_acc": 300,
+            "v_acc": 300,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:51:25.804758+00:00",
+          "monotonic": 2844.699062048,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 831,
+            "velocity_variance": 0.009931112639605999,
+            "pos_horiz_variance": 0.006233768537640572,
+            "pos_vert_variance": 0.0018330299062654376,
+            "compass_variance": 0.014685051515698433,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": {
+          "received_at": "2026-11-30T12:51:25.098510+00:00",
+          "monotonic": 2843.992828623,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HOME_POSITION",
+            "latitude": 400000000,
+            "longitude": -739999999,
+            "altitude": 125090,
+            "x": 0.0,
+            "y": 0.00852751825004816,
+            "z": -0.0,
+            "q": [
+              NaN,
+              NaN,
+              NaN,
+              NaN
+            ],
+            "approach_x": 0.0,
+            "approach_y": 0.0,
+            "approach_z": 0.0,
+            "time_usec": 72169454
+          }
+        }
+      }
+    },
+    {
+      "label": "guided_again",
+      "observed_at": "2026-11-30T12:51:26.168535+00:00",
+      "elapsed_s": 0.112,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:51:26.061696+00:00",
+          "monotonic": 2844.956000124,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 89,
+            "custom_mode": 4,
+            "system_status": 3,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:51:26.097299+00:00",
+          "monotonic": 2844.99160115,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 1
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:51:26.058789+00:00",
+          "monotonic": 2844.953090136,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 73119,
+            "lat": 400000002,
+            "lon": -740000002,
+            "alt": 125060,
+            "relative_alt": -23,
+            "vx": -1,
+            "vy": 1,
+            "vz": 0,
+            "hdg": 18
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:51:26.058962+00:00",
+          "monotonic": 2844.953261935,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979055,
+            "onboard_control_sensors_enabled": 1398930479,
+            "onboard_control_sensors_health": 1467087919,
+            "load": 0,
+            "voltage_battery": 12599,
+            "current_battery": 0,
+            "battery_remaining": 95,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:51:26.060220+00:00",
+          "monotonic": 2844.95452144,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 72973000,
+            "fix_type": 6,
+            "lat": 400000004,
+            "lon": -740000003,
+            "alt": 125090,
+            "eph": 121,
+            "epv": 200,
+            "vel": 0,
+            "cog": 3660,
+            "satellites_visible": 10,
+            "alt_ellipsoid": 125090,
+            "h_acc": 300,
+            "v_acc": 300,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:51:26.097435+00:00",
+          "monotonic": 2844.991735467,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 831,
+            "velocity_variance": 0.009780408814549446,
+            "pos_horiz_variance": 0.006058014463633299,
+            "pos_vert_variance": 0.0022675737272948027,
+            "compass_variance": 0.006858906242996454,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": {
+          "received_at": "2026-11-30T12:51:26.097166+00:00",
+          "monotonic": 2844.991469128,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HOME_POSITION",
+            "latitude": 400000000,
+            "longitude": -739999999,
+            "altitude": 125090,
+            "x": 0.0,
+            "y": 0.00852751825004816,
+            "z": -0.0,
+            "q": [
+              NaN,
+              NaN,
+              NaN,
+              NaN
+            ],
+            "approach_x": 0.0,
+            "approach_y": 0.0,
+            "approach_z": 0.0,
+            "time_usec": 73171553
+          }
+        }
+      }
+    },
+    {
+      "label": "armed_for_rtl",
+      "observed_at": "2026-11-30T12:51:30.013636+00:00",
+      "elapsed_s": 0.726,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:51:29.959986+00:00",
+          "monotonic": 2848.854297006,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 217,
+            "custom_mode": 4,
+            "system_status": 3,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:51:29.487613+00:00",
+          "monotonic": 2848.381924624,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 1
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:51:29.796907+00:00",
+          "monotonic": 2848.69120936,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 76869,
+            "lat": 400000003,
+            "lon": -740000002,
+            "alt": 125080,
+            "relative_alt": 6,
+            "vx": -1,
+            "vy": 1,
+            "vz": 0,
+            "hdg": 60
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:51:29.797191+00:00",
+          "monotonic": 2848.691492952,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979055,
+            "onboard_control_sensors_enabled": 1398930479,
+            "onboard_control_sensors_health": 1467087919,
+            "load": 0,
+            "voltage_battery": 12599,
+            "current_battery": 0,
+            "battery_remaining": 95,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:51:29.802877+00:00",
+          "monotonic": 2848.697178686,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 76773000,
+            "fix_type": 6,
+            "lat": 400000004,
+            "lon": -740000003,
+            "alt": 125090,
+            "eph": 121,
+            "epv": 200,
+            "vel": 0,
+            "cog": 31251,
+            "satellites_visible": 10,
+            "alt_ellipsoid": 125090,
+            "h_acc": 300,
+            "v_acc": 300,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:51:29.808370+00:00",
+          "monotonic": 2848.702672324,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 831,
+            "velocity_variance": 0.006398036610335112,
+            "pos_horiz_variance": 0.003941656555980444,
+            "pos_vert_variance": 0.0002436690265312791,
+            "compass_variance": 0.0025880220346152782,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": {
+          "received_at": "2026-11-30T12:51:29.277945+00:00",
+          "monotonic": 2848.172244305,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HOME_POSITION",
+            "latitude": 400000003,
+            "longitude": -740000002,
+            "altitude": 125080,
+            "x": 0.03339565545320511,
+            "y": -0.01705503650009632,
+            "z": 0.009999999776482582,
+            "q": [
+              NaN,
+              NaN,
+              NaN,
+              NaN
+            ],
+            "approach_x": 0.0,
+            "approach_y": 0.0,
+            "approach_z": 0.0,
+            "time_usec": 76351947
+          }
+        }
+      }
+    },
+    {
+      "label": "rtl_start_altitude",
+      "observed_at": "2026-11-30T12:51:36.156914+00:00",
+      "elapsed_s": 5.033,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:51:35.962558+00:00",
+          "monotonic": 2854.856866089,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 217,
+            "custom_mode": 4,
+            "system_status": 4,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:51:36.103371+00:00",
+          "monotonic": 2854.997672837,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 3
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:51:36.048241+00:00",
+          "monotonic": 2854.942543066,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 83119,
+            "lat": 400000005,
+            "lon": -740000005,
+            "alt": 129650,
+            "relative_alt": 4575,
+            "vx": -2,
+            "vy": 2,
+            "vz": -101,
+            "hdg": 94
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:51:36.050075+00:00",
+          "monotonic": 2854.94437789,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979055,
+            "onboard_control_sensors_enabled": 1398930479,
+            "onboard_control_sensors_health": 1467087919,
+            "load": 0,
+            "voltage_battery": 12340,
+            "current_battery": 2600,
+            "battery_remaining": 94,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:51:36.056063+00:00",
+          "monotonic": 2854.950365745,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 82973000,
+            "fix_type": 6,
+            "lat": 400000007,
+            "lon": -740000007,
+            "alt": 129330,
+            "eph": 121,
+            "epv": 200,
+            "vel": 0,
+            "cog": 9141,
+            "satellites_visible": 10,
+            "alt_ellipsoid": 129330,
+            "h_acc": 300,
+            "v_acc": 300,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:51:36.103066+00:00",
+          "monotonic": 2854.997369197,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 831,
+            "velocity_variance": 0.013029069639742374,
+            "pos_horiz_variance": 0.005006714258342981,
+            "pos_vert_variance": 0.0010128109715878963,
+            "compass_variance": 0.0011620305012911558,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": {
+          "received_at": "2026-11-30T12:51:36.103232+00:00",
+          "monotonic": 2854.9975382,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HOME_POSITION",
+            "latitude": 400000003,
+            "longitude": -740000002,
+            "altitude": 125080,
+            "x": 0.03339565545320511,
+            "y": -0.01705503650009632,
+            "z": 0.009999999776482582,
+            "q": [
+              NaN,
+              NaN,
+              NaN,
+              NaN
+            ],
+            "approach_x": 0.0,
+            "approach_y": 0.0,
+            "approach_z": 0.0,
+            "time_usec": 83176716
+          }
+        }
+      }
+    },
+    {
+      "label": "rtl_mode",
+      "observed_at": "2026-11-30T12:51:37.280039+00:00",
+      "elapsed_s": 0.009,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:51:37.264826+00:00",
+          "monotonic": 2856.159127584,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 217,
+            "custom_mode": 6,
+            "system_status": 4,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:51:37.112882+00:00",
+          "monotonic": 2856.007185175,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 2
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:51:37.048973+00:00",
+          "monotonic": 2855.943275823,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 84119,
+            "lat": 400000005,
+            "lon": -740000005,
+            "alt": 130140,
+            "relative_alt": 5061,
+            "vx": -2,
+            "vy": 2,
+            "vz": 0,
+            "hdg": 94
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:51:37.049180+00:00",
+          "monotonic": 2855.943482858,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979055,
+            "onboard_control_sensors_enabled": 1398930479,
+            "onboard_control_sensors_health": 1467087919,
+            "load": 0,
+            "voltage_battery": 12340,
+            "current_battery": 2596,
+            "battery_remaining": 94,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:51:37.055168+00:00",
+          "monotonic": 2855.949468183,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 83973000,
+            "fix_type": 6,
+            "lat": 400000007,
+            "lon": -740000007,
+            "alt": 130040,
+            "eph": 121,
+            "epv": 200,
+            "vel": 1,
+            "cog": 12322,
+            "satellites_visible": 10,
+            "alt_ellipsoid": 130040,
+            "h_acc": 300,
+            "v_acc": 300,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:51:37.107762+00:00",
+          "monotonic": 2856.002065132,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 831,
+            "velocity_variance": 0.008218351751565933,
+            "pos_horiz_variance": 0.007938026450574398,
+            "pos_vert_variance": 0.00605110265314579,
+            "compass_variance": 0.0021770712919533253,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": {
+          "received_at": "2026-11-30T12:51:37.107909+00:00",
+          "monotonic": 2856.002229306,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HOME_POSITION",
+            "latitude": 400000003,
+            "longitude": -740000002,
+            "altitude": 125080,
+            "x": 0.03339565545320511,
+            "y": -0.01705503650009632,
+            "z": 0.009999999776482582,
+            "q": [
+              NaN,
+              NaN,
+              NaN,
+              NaN
+            ],
+            "approach_x": 0.0,
+            "approach_y": 0.0,
+            "approach_z": 0.0,
+            "time_usec": 84182147
+          }
+        }
+      }
+    },
+    {
+      "label": "rtl_landed_and_disarmed",
+      "observed_at": "2026-11-30T12:51:53.056134+00:00",
+      "elapsed_s": 15.776,
+      "wire": {
+        "HEARTBEAT": {
+          "received_at": "2026-11-30T12:51:52.964205+00:00",
+          "monotonic": 2871.858516371,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HEARTBEAT",
+            "type": 2,
+            "autopilot": 3,
+            "base_mode": 81,
+            "custom_mode": 6,
+            "system_status": 3,
+            "mavlink_version": 3
+          }
+        },
+        "EXTENDED_SYS_STATE": {
+          "received_at": "2026-11-30T12:51:52.491822+00:00",
+          "monotonic": 2871.38613299,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EXTENDED_SYS_STATE",
+            "vtol_state": 3,
+            "landed_state": 1
+          }
+        },
+        "GLOBAL_POSITION_INT": {
+          "received_at": "2026-11-30T12:51:52.801130+00:00",
+          "monotonic": 2871.695439437,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GLOBAL_POSITION_INT",
+            "time_boot_ms": 99869,
+            "lat": 400000005,
+            "lon": -740000004,
+            "alt": 125050,
+            "relative_alt": -26,
+            "vx": -1,
+            "vy": 1,
+            "vz": 0,
+            "hdg": 92
+          }
+        },
+        "SYS_STATUS": {
+          "received_at": "2026-11-30T12:51:52.801530+00:00",
+          "monotonic": 2871.695828991,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "SYS_STATUS",
+            "onboard_control_sensors_present": 1399979055,
+            "onboard_control_sensors_enabled": 1398905903,
+            "onboard_control_sensors_health": 1467063343,
+            "load": 0,
+            "voltage_battery": 12599,
+            "current_battery": 0,
+            "battery_remaining": 91,
+            "drop_rate_comm": 0,
+            "errors_comm": 0,
+            "errors_count1": 0,
+            "errors_count2": 0,
+            "errors_count3": 0,
+            "errors_count4": 0
+          }
+        },
+        "GPS_RAW_INT": {
+          "received_at": "2026-11-30T12:51:52.806872+00:00",
+          "monotonic": 2871.701172356,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "GPS_RAW_INT",
+            "time_usec": 99773000,
+            "fix_type": 6,
+            "lat": 400000007,
+            "lon": -740000005,
+            "alt": 125090,
+            "eph": 121,
+            "epv": 200,
+            "vel": 0,
+            "cog": 28337,
+            "satellites_visible": 10,
+            "alt_ellipsoid": 125090,
+            "h_acc": 300,
+            "v_acc": 300,
+            "vel_acc": 0,
+            "hdg_acc": 0,
+            "yaw": 0
+          }
+        },
+        "EKF_STATUS_REPORT": {
+          "received_at": "2026-11-30T12:51:52.812614+00:00",
+          "monotonic": 2871.706914504,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "EKF_STATUS_REPORT",
+            "flags": 831,
+            "velocity_variance": 0.009576592594385147,
+            "pos_horiz_variance": 0.005758742801845074,
+            "pos_vert_variance": 0.0034735891968011856,
+            "compass_variance": 0.005538428667932749,
+            "terrain_alt_variance": 0.0,
+            "airspeed_variance": 0.0
+          }
+        },
+        "HOME_POSITION": {
+          "received_at": "2026-11-30T12:51:52.118404+00:00",
+          "monotonic": 2871.012707348,
+          "system_id": 1,
+          "component_id": 1,
+          "message": {
+            "mavpackettype": "HOME_POSITION",
+            "latitude": 400000003,
+            "longitude": -740000002,
+            "altitude": 125080,
+            "x": 0.03339565545320511,
+            "y": -0.01705503650009632,
+            "z": 0.009999999776482582,
+            "q": [
+              NaN,
+              NaN,
+              NaN,
+              NaN
+            ],
+            "approach_x": 0.0,
+            "approach_y": 0.0,
+            "approach_z": 0.0,
+            "time_usec": 99189475
+          }
+        }
+      }
+    }
+  ],
+  "calls": [
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:21.113336+00:00",
+      "elapsed_s": 0.532,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:20.786122+00:00",
+            "data": {
+              "latitude_deg": 0.0,
+              "longitude_deg": 0.0,
+              "absolute_altitude_m": 0.0,
+              "relative_altitude_m": 0.0
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:20.790410+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:20.948870+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": false,
+              "is_global_position_ok": false,
+              "is_home_position_ok": false,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:21.031078+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:23.120007+00:00",
+      "elapsed_s": 1.006,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:22.288644+00:00",
+            "data": {
+              "latitude_deg": 0.0,
+              "longitude_deg": 0.0,
+              "absolute_altitude_m": 0.0,
+              "relative_altitude_m": 0.0
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:22.291849+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:22.954585+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": false,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:23.030911+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:25.128414+00:00",
+      "elapsed_s": 1.008,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:24.285161+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:24.289964+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:24.952106+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": false,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:25.039435+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:27.119149+00:00",
+      "elapsed_s": 0.99,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:26.289098+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:26.292323+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:26.954680+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": false,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:27.036790+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:29.109094+00:00",
+      "elapsed_s": 0.989,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:28.288097+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:28.291568+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:28.952585+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": false,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:29.040347+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:31.115753+00:00",
+      "elapsed_s": 1.006,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:30.289823+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:30.293290+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:30.953922+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": false,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:31.036513+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:33.143457+00:00",
+      "elapsed_s": 1.027,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:32.289777+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:32.293761+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:32.956433+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:33.056373+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:35.186904+00:00",
+      "elapsed_s": 1.042,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:34.291455+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:34.294588+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:34.954908+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:35.051619+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:37.150669+00:00",
+      "elapsed_s": 0.963,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:36.291818+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0010000000474974513
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:36.296205+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:36.957514+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:37.058116+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:39.155390+00:00",
+      "elapsed_s": 1.004,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:38.291295+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.003000000026077032
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:38.295183+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:38.957061+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:39.056734+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:41.134282+00:00",
+      "elapsed_s": 0.978,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:40.287229+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.003000000026077032
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:40.292386+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:40.957378+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:41.058053+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:43.113446+00:00",
+      "elapsed_s": 0.978,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:42.289079+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.004000000189989805
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:42.292525+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:42.953629+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:43.053879+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:45.122265+00:00",
+      "elapsed_s": 1.007,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:44.289667+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.003000000026077032
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:44.292596+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:44.954760+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:45.055042+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:47.115854+00:00",
+      "elapsed_s": 0.993,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:46.290872+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.003000000026077032
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:46.294397+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:46.954939+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:47.055583+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:49.122811+00:00",
+      "elapsed_s": 1.007,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:48.292634+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0020000000949949026
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:48.296295+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:48.958789+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:49.058543+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:51.153981+00:00",
+      "elapsed_s": 1.031,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:50.290513+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0020000000949949026
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:50.293402+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:50.954625+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:51.055430+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:53.146798+00:00",
+      "elapsed_s": 0.992,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:52.291756+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0010000000474974513
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:52.295050+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:52.956932+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:53.061646+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:55.141033+00:00",
+      "elapsed_s": 0.994,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:54.292240+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0010000000474974513
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:54.295315+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:54.956840+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": false
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:55.061785+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "health",
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:50:57.167547+00:00",
+      "elapsed_s": 1.026,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:50:56.293125+00:00",
+            "data": {
+              "latitude_deg": 40.0,
+              "longitude_deg": -74.0,
+              "absolute_altitude_m": 125.09000396728516,
+              "relative_altitude_m": 0.0
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:50:56.296019+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.600000381469727,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 100.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "health": {
+            "received_at": "2026-11-30T12:50:56.958843+00:00",
+            "data": {
+              "is_gyrometer_calibration_ok": true,
+              "is_accelerometer_calibration_ok": true,
+              "is_magnetometer_calibration_ok": true,
+              "is_local_position_ok": true,
+              "is_global_position_ok": true,
+              "is_home_position_ok": true,
+              "is_armable": true
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:50:57.058934+00:00",
+            "data": {
+              "armed": false,
+              "in_air": false,
+              "landed_state": "ON_GROUND",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "takeoff",
+      "arguments": {
+        "altitude_m": 5
+      },
+      "observed_at": "2026-11-30T12:50:57.173089+00:00",
+      "elapsed_s": 0.004,
+      "is_error": true,
+      "value": {
+        "command_id": "2519bc12-c52b-4fb9-8212-aea4d6624ed6",
+        "system_id": 1,
+        "action": "takeoff",
+        "reported_at": "2026-11-30T12:50:57.171518+00:00",
+        "outcome": "rejected",
+        "sdk_result": null,
+        "error": {
+          "code": "invalid_state",
+          "message": "Observed vehicle state does not permit takeoff"
+        }
+      }
+    },
+    {
+      "tool": "arm",
+      "arguments": {},
+      "observed_at": "2026-11-30T12:50:58.498518+00:00",
+      "elapsed_s": 0.023,
+      "is_error": false,
+      "value": {
+        "command_id": "83f81d1c-1ef9-400e-bb8e-c6423d1e58e0",
+        "system_id": 1,
+        "action": "arm",
+        "reported_at": "2026-11-30T12:50:58.489462+00:00",
+        "outcome": "accepted",
+        "sdk_result": "SUCCESS",
+        "error": null
+      }
+    },
+    {
+      "tool": "disarm",
+      "arguments": {},
+      "observed_at": "2026-11-30T12:51:00.126149+00:00",
+      "elapsed_s": 0.012,
+      "is_error": false,
+      "value": {
+        "command_id": "9d3a206d-ab4b-4891-a141-fb245e3aa5b4",
+        "system_id": 1,
+        "action": "disarm",
+        "reported_at": "2026-11-30T12:51:00.119452+00:00",
+        "outcome": "accepted",
+        "sdk_result": "SUCCESS",
+        "error": null
+      }
+    },
+    {
+      "tool": "arm",
+      "arguments": {},
+      "observed_at": "2026-11-30T12:51:04.161237+00:00",
+      "elapsed_s": 0.011,
+      "is_error": false,
+      "value": {
+        "command_id": "585d745f-53ad-4eba-9580-31fb08213984",
+        "system_id": 1,
+        "action": "arm",
+        "reported_at": "2026-11-30T12:51:04.154435+00:00",
+        "outcome": "accepted",
+        "sdk_result": "SUCCESS",
+        "error": null
+      }
+    },
+    {
+      "tool": "takeoff",
+      "arguments": {
+        "altitude_m": 5
+      },
+      "observed_at": "2026-11-30T12:51:06.098479+00:00",
+      "elapsed_s": 0.013,
+      "is_error": false,
+      "value": {
+        "command_id": "aa94f0f5-8054-4cd8-a33e-918e9590c290",
+        "system_id": 1,
+        "action": "takeoff",
+        "reported_at": "2026-11-30T12:51:06.092897+00:00",
+        "outcome": "accepted",
+        "sdk_result": "SUCCESS",
+        "error": null
+      }
+    },
+    {
+      "tool": "get_vehicle_telemetry",
+      "arguments": {
+        "fields": [
+          "position",
+          "battery",
+          "flight_state"
+        ]
+      },
+      "observed_at": "2026-11-30T12:51:12.028417+00:00",
+      "elapsed_s": 0.972,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "readings": {
+          "position": {
+            "received_at": "2026-11-30T12:51:11.292150+00:00",
+            "data": {
+              "latitude_deg": 40.0000001,
+              "longitude_deg": -74.0000002,
+              "absolute_altitude_m": 129.97000122070312,
+              "relative_altitude_m": 4.886000156402588
+            }
+          },
+          "battery": {
+            "received_at": "2026-11-30T12:51:11.295296+00:00",
+            "data": {
+              "id": 0,
+              "temperature_degc": null,
+              "voltage_v": 12.338000297546387,
+              "current_battery_a": null,
+              "capacity_consumed_ah": null,
+              "remaining_percent": 98.0,
+              "time_remaining_s": null,
+              "battery_function": "UNKNOWN"
+            }
+          },
+          "flight_state": {
+            "received_at": "2026-11-30T12:51:11.962765+00:00",
+            "data": {
+              "armed": true,
+              "in_air": true,
+              "landed_state": "TAKING_OFF",
+              "flight_mode": "OFFBOARD"
+            }
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "tool": "disarm",
+      "arguments": {},
+      "observed_at": "2026-11-30T12:51:12.031254+00:00",
+      "elapsed_s": 0.003,
+      "is_error": true,
+      "value": {
+        "command_id": "d023de0d-67a8-45ad-8238-4414efbd21be",
+        "system_id": 1,
+        "action": "disarm",
+        "reported_at": "2026-11-30T12:51:12.029978+00:00",
+        "outcome": "rejected",
+        "sdk_result": null,
+        "error": {
+          "code": "invalid_state",
+          "message": "Observed vehicle state does not permit disarm"
+        }
+      }
+    },
+    {
+      "tool": "land",
+      "arguments": {},
+      "observed_at": "2026-11-30T12:51:13.346679+00:00",
+      "elapsed_s": 0.014,
+      "is_error": false,
+      "value": {
+        "command_id": "a099e6e9-6e96-4db2-b74f-ba0ccc11ce17",
+        "system_id": 1,
+        "action": "land",
+        "reported_at": "2026-11-30T12:51:13.340148+00:00",
+        "outcome": "accepted",
+        "sdk_result": "SUCCESS",
+        "error": null
+      }
+    },
+    {
+      "tool": "arm",
+      "arguments": {},
+      "observed_at": "2026-11-30T12:51:29.287409+00:00",
+      "elapsed_s": 0.017,
+      "is_error": false,
+      "value": {
+        "command_id": "576b5e88-4d7f-4a84-947d-e1c2fcd4eca5",
+        "system_id": 1,
+        "action": "arm",
+        "reported_at": "2026-11-30T12:51:29.278414+00:00",
+        "outcome": "accepted",
+        "sdk_result": "SUCCESS",
+        "error": null
+      }
+    },
+    {
+      "tool": "takeoff",
+      "arguments": {
+        "altitude_m": 5
+      },
+      "observed_at": "2026-11-30T12:51:31.123935+00:00",
+      "elapsed_s": 0.009,
+      "is_error": false,
+      "value": {
+        "command_id": "23e8add9-c59b-4099-b25a-3bdbc0728771",
+        "system_id": 1,
+        "action": "takeoff",
+        "reported_at": "2026-11-30T12:51:31.118445+00:00",
+        "outcome": "accepted",
+        "sdk_result": "SUCCESS",
+        "error": null
+      }
+    },
+    {
+      "tool": "return_to_launch",
+      "arguments": {},
+      "observed_at": "2026-11-30T12:51:37.271469+00:00",
+      "elapsed_s": 0.013,
+      "is_error": false,
+      "value": {
+        "command_id": "660efa32-816b-41f5-bfd4-80d331d885a1",
+        "system_id": 1,
+        "action": "return_to_launch",
+        "reported_at": "2026-11-30T12:51:37.265475+00:00",
+        "outcome": "accepted",
+        "sdk_result": "SUCCESS",
+        "error": null
+      }
+    },
+    {
+      "tool": "ping",
+      "arguments": {},
+      "observed_at": "2026-11-30T12:51:53.063694+00:00",
+      "elapsed_s": 0.008,
+      "is_error": false,
+      "value": "pong"
+    }
+  ],
+  "rtl_parameters": {
+    "RTL_ALT_M": 5,
+    "RTL_ALT_FINAL_M": 0,
+    "RTL_CLIMB_MIN_M": 0,
+    "RTL_LOIT_TIME": 0
+  },
+  "confirmed_rtl_parameters": {
+    "RTL_ALT_M": 5.0,
+    "RTL_ALT_FINAL_M": 0.0,
+    "RTL_CLIMB_MIN_M": 0.0,
+    "RTL_LOIT_TIME": 0.0
+  },
+  "connection": [
+    {
+      "tool": "get_vehicle_status",
+      "arguments": {},
+      "observed_at": "2026-11-30T12:50:19.396285+00:00",
+      "elapsed_s": 0.016,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "state": "connecting",
+        "reason": "Waiting for configured autopilot",
+        "last_changed_at": "2026-11-30T12:50:19.264847+00:00",
+        "last_checked_at": "2026-11-30T12:50:19.372969+00:00",
+        "discovered_system_ids": []
+      }
+    },
+    {
+      "tool": "get_vehicle_status",
+      "arguments": {},
+      "observed_at": "2026-11-30T12:50:20.475923+00:00",
+      "elapsed_s": 0.024,
+      "is_error": false,
+      "value": {
+        "system_id": 1,
+        "state": "connected",
+        "reason": "Configured autopilot is connected",
+        "last_changed_at": "2026-11-30T12:50:20.375016+00:00",
+        "last_checked_at": "2026-11-30T12:50:20.374984+00:00",
+        "discovered_system_ids": [
+          1
+        ]
+      }
+    }
+  ],
+  "catalog": [
+    {
+      "name": "ping",
+      "title": null,
+      "description": "Check that the MAMBA MCP server is responding.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_vehicle_status",
+      "title": null,
+      "description": "Return configured vehicle availability, identity, and UTC observation times.\n\nConnection state alone does not establish vehicle health or permission to act.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "system_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "state": {
+            "default": "unconfigured",
+            "enum": [
+              "unconfigured",
+              "connecting",
+              "connected",
+              "disconnected",
+              "error"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "default": "No vehicle configuration supplied",
+            "type": "string"
+          },
+          "last_changed_at": {
+            "default": "",
+            "type": "string"
+          },
+          "last_checked_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "discovered_system_ids": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_vehicle_information",
+      "title": null,
+      "description": "Read identification and software versions; report unavailable sections explicitly.\n\nreceived_at is MAMBA receipt time, not a sensor measurement timestamp.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "system_id": {
+            "type": "integer"
+          },
+          "received_at": {
+            "type": "string"
+          },
+          "data": {
+            "properties": {
+              "identification": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "hardware_uid": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "legacy_uid": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      }
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "version": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "flight_sw_major": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "flight_sw_minor": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "flight_sw_patch": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "flight_sw_vendor_major": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "flight_sw_vendor_minor": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "flight_sw_vendor_patch": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "os_sw_major": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "os_sw_minor": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "os_sw_patch": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "flight_sw_git_hash": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "os_sw_git_hash": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      },
+                      "flight_sw_version_type": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null
+                      }
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "errors": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "errors"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "system_id",
+          "received_at",
+          "data"
+        ],
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_vehicle_telemetry",
+      "title": null,
+      "description": "Read selected position, velocity (NED m/s), battery, GPS, health, or flight_state.\n\nUses one 10-second deadline; returns partial readings and per-category errors.\nReceipt timestamps differ by category and do not establish sensor freshness.",
+      "inputSchema": {
+        "properties": {
+          "fields": {
+            "items": {
+              "enum": [
+                "position",
+                "velocity",
+                "battery",
+                "gps",
+                "health",
+                "flight_state"
+              ],
+              "type": "string"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "fields"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "system_id": {
+            "type": "integer"
+          },
+          "readings": {
+            "properties": {
+              "position": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "received_at": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "properties": {
+                          "latitude_deg": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "longitude_deg": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "absolute_altitude_m": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "relative_altitude_m": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "received_at",
+                      "data"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "velocity": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "received_at": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "properties": {
+                          "north_m_s": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "east_m_s": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "down_m_s": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "received_at",
+                      "data"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "battery": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "received_at": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "properties": {
+                          "id": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "temperature_degc": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "voltage_v": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "current_battery_a": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "capacity_consumed_ah": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "remaining_percent": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "time_remaining_s": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "battery_function": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "received_at",
+                      "data"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "gps": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "received_at": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "properties": {
+                          "num_satellites": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "fix_type": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "received_at",
+                      "data"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "health": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "received_at": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "properties": {
+                          "is_gyrometer_calibration_ok": {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "is_accelerometer_calibration_ok": {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "is_magnetometer_calibration_ok": {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "is_local_position_ok": {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "is_global_position_ok": {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "is_home_position_ok": {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "is_armable": {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "received_at",
+                      "data"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "flight_state": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "received_at": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "properties": {
+                          "armed": {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "in_air": {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "landed_state": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
+                          "flight_mode": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "received_at",
+                      "data"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          },
+          "errors": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "position",
+                "velocity",
+                "battery",
+                "gps",
+                "health",
+                "flight_state"
+              ]
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "system_id",
+          "readings",
+          "errors"
+        ],
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "arm",
+      "title": null,
+      "description": "Request arming of the configured SITL vehicle; success is acknowledgment only.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "CommandError": {
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "CommandError",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "system_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Id"
+          },
+          "action": {
+            "enum": [
+              "arm",
+              "disarm",
+              "takeoff",
+              "land",
+              "return_to_launch"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reported_at": {
+            "title": "Reported At",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "accepted",
+              "rejected",
+              "failed",
+              "outcome_unknown"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "sdk_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sdk Result"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CommandError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "command_id",
+          "system_id",
+          "action",
+          "reported_at",
+          "outcome"
+        ],
+        "title": "NavigationResult",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "disarm",
+      "title": null,
+      "description": "Request disarming only when SITL is armed and confirmed on ground.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "CommandError": {
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "CommandError",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "system_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Id"
+          },
+          "action": {
+            "enum": [
+              "arm",
+              "disarm",
+              "takeoff",
+              "land",
+              "return_to_launch"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reported_at": {
+            "title": "Reported At",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "accepted",
+              "rejected",
+              "failed",
+              "outcome_unknown"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "sdk_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sdk Result"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CommandError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "command_id",
+          "system_id",
+          "action",
+          "reported_at",
+          "outcome"
+        ],
+        "title": "NavigationResult",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "takeoff",
+      "title": null,
+      "description": "Request SITL takeoff to altitude_m above launch ground, within the selected profile.\n\nRequires prior arming. Success is acknowledgment; observe flight_state and position\nto assess progress. Never automatically retry an uncertain command.",
+      "inputSchema": {
+        "properties": {
+          "altitude_m": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "altitude_m"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "CommandError": {
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "CommandError",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "system_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Id"
+          },
+          "action": {
+            "enum": [
+              "arm",
+              "disarm",
+              "takeoff",
+              "land",
+              "return_to_launch"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reported_at": {
+            "title": "Reported At",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "accepted",
+              "rejected",
+              "failed",
+              "outcome_unknown"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "sdk_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sdk Result"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CommandError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "command_id",
+          "system_id",
+          "action",
+          "reported_at",
+          "outcome"
+        ],
+        "title": "NavigationResult",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "land",
+      "title": null,
+      "description": "Request SITL landing at its current location; acknowledgment does not mean landed.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "CommandError": {
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "CommandError",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "system_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Id"
+          },
+          "action": {
+            "enum": [
+              "arm",
+              "disarm",
+              "takeoff",
+              "land",
+              "return_to_launch"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reported_at": {
+            "title": "Reported At",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "accepted",
+              "rejected",
+              "failed",
+              "outcome_unknown"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "sdk_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sdk Result"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CommandError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "command_id",
+          "system_id",
+          "action",
+          "reported_at",
+          "outcome"
+        ],
+        "title": "NavigationResult",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "return_to_launch",
+      "title": null,
+      "description": "Request SITL RTL using autopilot home and RTL parameters; acknowledgment only.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "CommandError": {
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "CommandError",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "system_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Id"
+          },
+          "action": {
+            "enum": [
+              "arm",
+              "disarm",
+              "takeoff",
+              "land",
+              "return_to_launch"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reported_at": {
+            "title": "Reported At",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "accepted",
+              "rejected",
+              "failed",
+              "outcome_unknown"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "sdk_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sdk Result"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CommandError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "command_id",
+          "system_id",
+          "action",
+          "reported_at",
+          "outcome"
+        ],
+        "title": "NavigationResult",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    }
+  ],
+  "simulator_exit_code": 0,
+  "mamba_commands": [
+    {
+      "received_at": "2026-11-30T12:50:19.951274+00:00",
+      "monotonic": 2778.84558319,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 148.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:20.584977+00:00",
+      "monotonic": 2779.479285754,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:21.587351+00:00",
+      "monotonic": 2780.481665745,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:22.592201+00:00",
+      "monotonic": 2781.486515424,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:23.598770+00:00",
+      "monotonic": 2782.493089635,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:24.601938+00:00",
+      "monotonic": 2783.49626299,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:26.133077+00:00",
+      "monotonic": 2785.027393938,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:27.138054+00:00",
+      "monotonic": 2786.032367773,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:28.141955+00:00",
+      "monotonic": 2787.036275126,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:29.148006+00:00",
+      "monotonic": 2788.042321123,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:30.152179+00:00",
+      "monotonic": 2789.046500135,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:32.122168+00:00",
+      "monotonic": 2791.016485148,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:34.147760+00:00",
+      "monotonic": 2793.042071656,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:36.191013+00:00",
+      "monotonic": 2795.085327575,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:38.154389+00:00",
+      "monotonic": 2797.04869889,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:40.158158+00:00",
+      "monotonic": 2799.052465592,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:42.138290+00:00",
+      "monotonic": 2801.03260022,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:44.118034+00:00",
+      "monotonic": 2803.012344748,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:46.124994+00:00",
+      "monotonic": 2805.01930241,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:48.118763+00:00",
+      "monotonic": 2807.013073601,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:50.125083+00:00",
+      "monotonic": 2809.019388407,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:52.158034+00:00",
+      "monotonic": 2811.05234678,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:54.149192+00:00",
+      "monotonic": 2813.04349907,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:56.143844+00:00",
+      "monotonic": 2815.038151396,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:58.478950+00:00",
+      "monotonic": 2817.373259161,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 511,
+        "confirmation": 0,
+        "param1": 245.0,
+        "param2": 1000000.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:50:58.479057+00:00",
+      "monotonic": 2817.37335801,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 400,
+        "confirmation": 0,
+        "param1": 1.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:00.116855+00:00",
+      "monotonic": 2819.011163958,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 511,
+        "confirmation": 0,
+        "param1": 245.0,
+        "param2": 1000000.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:00.116939+00:00",
+      "monotonic": 2819.011237599,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 400,
+        "confirmation": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:04.152177+00:00",
+      "monotonic": 2823.04648401,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 511,
+        "confirmation": 0,
+        "param1": 245.0,
+        "param2": 1000000.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:04.152352+00:00",
+      "monotonic": 2823.046652712,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 400,
+        "confirmation": 0,
+        "param1": 1.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:06.087143+00:00",
+      "monotonic": 2824.981448646,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 511,
+        "confirmation": 0,
+        "param1": 245.0,
+        "param2": 1000000.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:06.087528+00:00",
+      "monotonic": 2824.981829082,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 22,
+        "confirmation": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 5.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:11.059926+00:00",
+      "monotonic": 2829.954232113,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 512,
+        "confirmation": 0,
+        "param1": 242.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:13.335228+00:00",
+      "monotonic": 2832.229535903,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 511,
+        "confirmation": 0,
+        "param1": 245.0,
+        "param2": 1000000.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:13.335481+00:00",
+      "monotonic": 2832.229782464,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 21,
+        "confirmation": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": NaN,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:29.274472+00:00",
+      "monotonic": 2848.168786255,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 511,
+        "confirmation": 0,
+        "param1": 245.0,
+        "param2": 1000000.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:29.274608+00:00",
+      "monotonic": 2848.168910092,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 400,
+        "confirmation": 0,
+        "param1": 1.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:31.117051+00:00",
+      "monotonic": 2850.011360037,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 511,
+        "confirmation": 0,
+        "param1": 245.0,
+        "param2": 1000000.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:31.117601+00:00",
+      "monotonic": 2850.011905233,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 22,
+        "confirmation": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 5.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:37.260706+00:00",
+      "monotonic": 2856.155016653,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 511,
+        "confirmation": 0,
+        "param1": 245.0,
+        "param2": 1000000.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    },
+    {
+      "received_at": "2026-11-30T12:51:37.260826+00:00",
+      "monotonic": 2856.155127745,
+      "system_id": 245,
+      "component_id": 190,
+      "message": {
+        "mavpackettype": "COMMAND_LONG",
+        "target_system": 1,
+        "target_component": 1,
+        "command": 176,
+        "confirmation": 0,
+        "param1": 129.0,
+        "param2": 6.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "param5": 0.0,
+        "param6": 0.0,
+        "param7": 0.0
+      }
+    }
+  ],
+  "wire_observation_count": 11230,
+  "finished_at": "2026-11-30T12:51:53.533563+00:00"
+}

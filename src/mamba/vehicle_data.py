@@ -95,7 +95,14 @@ class HealthData(BaseModel):
     is_armable: bool | None = None
 
 
-TelemetryField = Literal["position", "velocity", "battery", "gps", "health"]
+class FlightStateData(BaseModel):
+    armed: bool | None = None
+    in_air: bool | None = None
+    landed_state: str | None = None
+    flight_mode: str | None = None
+
+
+TelemetryField = Literal["position", "velocity", "battery", "gps", "health", "flight_state"]
 
 
 def unique_fields(fields: list[TelemetryField]) -> list[TelemetryField]:
@@ -106,7 +113,7 @@ def unique_fields(fields: list[TelemetryField]) -> list[TelemetryField]:
 
 TelemetryFields = Annotated[
     list[TelemetryField],
-    Field(min_length=1, max_length=5, json_schema_extra={"uniqueItems": True}),
+    Field(min_length=1, max_length=6, json_schema_extra={"uniqueItems": True}),
     AfterValidator(unique_fields),
 ]
 TELEMETRY_FIELDS_ADAPTER = TypeAdapter(TelemetryFields)
@@ -123,6 +130,7 @@ class TelemetryReadings(BaseModel):
     battery: TelemetrySample[BatteryData] | None = None
     gps: TelemetrySample[GpsData] | None = None
     health: TelemetrySample[HealthData] | None = None
+    flight_state: TelemetrySample[FlightStateData] | None = None
 
     @model_serializer(mode="wrap")
     def serialize_readings(self, handler):
@@ -276,6 +284,42 @@ class VehicleData:
 
     async def health(self) -> Reading[HealthData]:
         return await self._telemetry("health", HealthData)
+
+    async def flight_state(self) -> Reading[FlightStateData]:
+        """Combine four SDK readings; receipt time is not an atomic sensor snapshot."""
+        async with self._request("flight_state"):
+            try:
+                async with asyncio.timeout(REQUEST_TIMEOUT):
+                    system, generation = await self._target()
+                    plugin = TelemetryAsync(system)
+                    async def read(name):
+                        stream = getattr(plugin, f"subscribe_{name}")()
+                        try:
+                            value = await anext(stream)
+                            if value is None:
+                                raise RetrievalError(f"missing_reading: no {name} data")
+                            return value.name if isinstance(value, Enum) else value
+                        finally:
+                            await stream.aclose()
+
+                    tasks = [asyncio.create_task(read(name)) for name in FlightStateData.model_fields]
+                    try:
+                        values = await asyncio.gather(*tasks)
+                        received_at = utc_now()
+                        data = FlightStateData.model_validate(dict(zip(FlightStateData.model_fields, values)))
+                        await self._validate(system, generation)
+                        return Reading[FlightStateData](system_id=self.connection.config.system_id,
+                                                        received_at=received_at, data=data)
+                    finally:
+                        for task in tasks:
+                            if not task.done():
+                                task.cancel()
+                        await asyncio.gather(*tasks, return_exceptions=True)
+                        plugin.destroy()
+            except TimeoutError as exc:
+                raise RetrievalError("timeout: flight_state reading timed out") from exc
+            except StopAsyncIteration as exc:
+                raise RetrievalError("missing_reading: flight_state stream ended") from exc
 
     async def telemetry(self, fields: TelemetryFields) -> TelemetryResult:
         fields = TELEMETRY_FIELDS_ADAPTER.validate_python(fields, strict=True)

@@ -92,3 +92,36 @@ def test_native_mavsdk_timeout_keeps_mcp_alive(tmp_path):
                     result = await session.call_tool('ping', {})
                     assert result.content[0].text == 'pong'
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize('profile_kind', ['valid', 'missing', 'invalid'])
+def test_stdio_navigation_opt_in_errors_keep_reads_alive(tmp_path, profile_kind):
+    profile = SERVER.parents[2] / 'config/navigation.sitl.toml'
+    if profile_kind != 'valid':
+        profile = tmp_path / 'navigation.toml'
+        if profile_kind == 'invalid':
+            profile.write_text('[navigation]\nenvironment = "hardware"\n')
+
+    async def scenario():
+        async with asyncio.timeout(20):
+            params = StdioServerParameters(command=sys.executable,
+                args=[str(SERVER), '--navigation-config', str(profile)])
+            async with stdio_client(params) as (read, write):
+                async with ClientSession(read, write) as session:
+                    await session.initialize()
+                    commands = {'arm', 'disarm', 'takeoff', 'land', 'return_to_launch'}
+                    tools = (await session.list_tools()).tools
+                    assert {t.name for t in tools} == commands | {
+                        'ping', 'get_vehicle_status', 'get_vehicle_information', 'get_vehicle_telemetry'}
+                    for tool in tools:
+                        if tool.name in commands:
+                            assert tool.annotations.readOnlyHint is False
+                            assert tool.annotations.destructiveHint and not tool.annotations.idempotentHint
+                    result = await session.call_tool('arm', {})
+                    assert result.isError
+                    assert result.structuredContent['outcome'] == 'rejected'
+                    assert result.structuredContent['error']['code'] == (
+                        'not_connected' if profile_kind == 'valid' else 'navigation_disabled')
+                    assert json.loads(result.content[0].text) == result.structuredContent
+                    assert (await session.call_tool('ping')).content[0].text == 'pong'
+    asyncio.run(scenario())

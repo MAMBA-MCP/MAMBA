@@ -10,7 +10,7 @@ Use the existing [connection configuration](connection.md):
 uv run --locked python src/mamba/server.py --config config/vehicle.example.toml
 ```
 
-The catalog contains four tools. Call `get_vehicle_status` and wait for `connected` before retrieving vehicle data. Tools use only the configured autopilot; callers cannot select a different ID or endpoint.
+The default catalog contains four tools; an explicit [SITL navigation profile](navigation.md) adds five state-changing tools. Call `get_vehicle_status` and wait for `connected` before retrieving vehicle data. Tools use only the configured autopilot; callers cannot select a different ID or endpoint.
 
 | Tool | Arguments | Result |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ The catalog contains four tools. Call `get_vehicle_status` and wait for `connect
 | `get_vehicle_information` | `{}` | Identification and software versions, with partial errors |
 | `get_vehicle_telemetry` | Required `fields` array | Selected readings and per-category errors |
 
-The three vehicle-read tools have read-only annotations. Request telemetry explicitly, for example `{"fields":["position","battery","health"]}`. Valid categories are `position`, `velocity`, `battery`, `gps`, and `health`. Lists must contain 1–5 unique categories. Empty lists, duplicate/unknown names, or omitted fields are rejected before accessing MAVSDK. There is no retrieve-everything default.
+The three vehicle-read tools have read-only annotations. Request telemetry explicitly, for example `{"fields":["position","battery","health"]}`. Valid categories are `position`, `velocity`, `battery`, `gps`, `health`, and `flight_state`. Lists must contain 1–6 unique categories. Empty lists, duplicate/unknown names, or omitted fields are rejected before accessing MAVSDK. There is no retrieve-everything default.
 
 ## Results and migration
 
@@ -53,6 +53,7 @@ This is an illustrative partial result for `fields=["position","battery"]`. Cate
 | `velocity` | `north_m_s`, `east_m_s`, `down_m_s` (positive down, NED frame) |
 | `battery` | `id`, `temperature_degc`, `voltage_v`, `current_battery_a`, `capacity_consumed_ah`, `remaining_percent` (0–100), `time_remaining_s`, `battery_function` |
 | `gps` | `num_satellites`, `fix_type` |
+| `flight_state` | `armed`, `in_air`, `landed_state`, `flight_mode`; SDK enum names, false values preserved |
 | `health` | `is_gyrometer_calibration_ok`, `is_accelerometer_calibration_ok`, `is_magnetometer_calibration_ok`, `is_local_position_ok`, `is_global_position_ok`, `is_home_position_ok`, `is_armable` |
 
 Enums retain SDK names such as `NO_FIX` or `RELEASE`. Unknown/non-finite numeric measurements remain JSON `null` inside successful readings. Zero values and false health flags remain valid data. Battery retrieval returns one update including its battery ID, not an aggregate of every battery.
@@ -63,7 +64,9 @@ Information results retain `system_id`, `received_at`, and `data` containing `id
 
 `vehicle_data.py` owns retrieval and response models, `server.py` registers tools, and `connection.py` owns the persistent transport and generation. Requested telemetry categories start concurrently under one shared 10-second acquisition deadline. Each subscribes on demand for one SDK callback and closes its subscription/plugin after success, failure, timeout, or cancellation. Pending requests are cancelled at the deadline and cleanup completes before returning. Caller cancellation and service shutdown drain all child requests.
 
-There is no application telemetry cache or explicit stream-rate change. A silent topic can time out while other requested categories succeed. Partial successes return readings plus errors; no successful categories produces `telemetry_unavailable` as an MCP tool error. Position/velocity may not be published without a usable position estimate.
+`flight_state` combines four concurrent one-reading subscriptions under the same deadline. A missing component fails that category; cleanup closes all four subscriptions. Its receipt time follows assembly and does not imply simultaneous measurements.
+
+There is no application cache for these agent-facing readings or explicit stream-rate change. A silent topic can time out while other requested categories succeed. Partial successes return readings plus errors; no successful categories produces `telemetry_unavailable` as an MCP tool error. Position/velocity may not be published without a usable position estimate.
 
 The configured target and connection generation are validated before dispatch and before returning. A detected disconnect/reconnect, invalid target, or inconsistent connection invalidates the entire batch, including earlier successes. Other error prefixes include `not_connected`, `invalid_target`, `connection_changed`, `timeout`, `missing_reading`, `sdk_error`, and `information_unavailable`. The MCP server and `ping` remain available.
 
@@ -93,3 +96,12 @@ missing GPS/information messages, request cancellation, link loss during a batch
 MCP responsiveness and recovery all passed. See the [commands, evidence and
 limitations](../testing/mamba-26-27-sitl.md), including SDK Git-hash formatting.
 Earlier pending statements above describe prior validation runs.
+
+
+## MAMBA-3 flight-state extension
+
+`flight_state` is available in the default read-only catalog as well as command
+mode. The [navigation SITL acceptance](../testing/mamba-3-sitl.md) observed it
+on ground and during flight alongside position and battery. This is an SDK
+observation, not the command policy's private source evidence. Four/nine-tool
+MCP catalogs and failure/cleanup coverage are included in the 222-test record.

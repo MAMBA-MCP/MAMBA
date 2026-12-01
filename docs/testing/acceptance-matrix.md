@@ -6,7 +6,7 @@ Source: proposal §9, except F19 (release table only). IDs follow the appendix; 
 | --- | --- | --- |
 | F1 — MCP foundation | A01; integration | Start server, connect client, discover/invoke test tool; invalid requests and tool failures remain controlled; reconnect without server restart |
 | F2 — Vehicle connection | A02; integration, simulation | Discover and retain vehicle connection, expose status, detect disconnect without server failure; handle timeout, bad URI, and multiple systems |
-| F3 — Basic tools | A03; unit, integration, simulation | Read-only health/position/altitude/velocity/battery/GPS retrieval is implemented (MAMBA-27; see [vehicle data](../runbooks/vehicle-data.md)); navigation remains planned. Return health/position/altitude/battery; permitted arm/disarm/takeoff/land/return-to-launch; invalid parameters, unavailable telemetry and SDK failures return useful structured errors |
+| F3 — Basic tools | A03; unit, integration, simulation | Read-only health/position/altitude/velocity/battery/GPS retrieval is implemented (MAMBA-27; see [vehicle data](../runbooks/vehicle-data.md)); optional guarded SITL navigation is implemented (MAMBA-3; see [navigation](../runbooks/navigation.md)). Hardware navigation and full safety remain unaccepted. Return health/position/altitude/battery; permitted arm/disarm/takeoff/land/return-to-launch; invalid parameters, unavailable telemetry and SDK failures return useful structured errors |
 | F4 — Audit trail | A04; integration | Successful, rejected and failed calls have chronological timestamps, appropriate arguments, responses and outcomes sufficient to reconstruct sequence; detect logging failures |
 | F5 — Simulation pipeline | A05; simulation | Start Gazebo/SITL, connect through MAVSDK/MAMBA, obtain telemetry and execute basic simulated commands; reproducible restart; controlled startup/port/termination failures |
 | F6 — Initial testing | A06; simulation | Agent discovers/selects basic tools, obtains telemetry and executes valid navigation; invalid requests/arguments, unhealthy state, disconnect and SDK failures handled |
@@ -49,3 +49,16 @@ two-way loopback wire acceptance. The [scenario](../../tests/simulation/validate
 [mapping matrix](../mavlink-m-mappings.md) distinguish loader support from
 unimplemented mappings. This is partial F2/F12 evidence, not full F12/F14,
 payload, safety or hardware acceptance. No additional MCP tools are exposed.
+
+
+MAMBA-3 / F3 navigation record (2026-11-30): 222 automated tests passed.
+Optional five-action discovery, profile/parameter/state/source/freshness
+rejections, conflict/rate rules, native timeout/cancellation/cleanup and typed
+MCP error results are covered. A separate real stdio flight harness passed
+arm/disarm, 5 m takeoff and land, and a second takeoff/RTL sequence on owned
+quad SITL. Unarmed takeoff and mid-air disarm were rejected with no matching
+flight-command frames; final ping and cleanup passed. See
+[retained MAMBA-3 evidence](mamba-3-sitl.md). MAMBA-31/33/34/35/36 have this
+simulation implementation/evidence; MAMBA-32 reuses existing telemetry, extended
+with flight-state observation. This does not establish full F6 agent behavior,
+F7/F9 safety/sequencing, F11 authorization, F13 override or hardware acceptance.

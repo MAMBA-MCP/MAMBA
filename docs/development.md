@@ -1,6 +1,6 @@
 # Development Setup
 
-Status: the MCP server entrypoint is `src/mamba/server.py`, with connection configuration, discovery, status types, and SDK lifecycle in `src/mamba/connection.py`, using FastMCP 2 and stdio transport. It exposes `ping`, returning `pong`, read-only `get_vehicle_status`, and information/consolidated selected-field telemetry tools backed by `src/mamba/vehicle_data.py` (MAMBA-26 / MAMBA-27). uv manages dependencies in `pyproject.toml`, resolved versions in `uv.lock`, and the local `.venv`. Optional `--config` startup TOML enables persistent native `mavsdk.asyncio` discovery for one configured system ID (MAMBA-2 / F2). pytest covers configuration, lifecycle, and stdio integration. No vehicle commands, safety enforcement, package build, formatter, or linter exists. Single-vehicle read-only ArduPilot SITL validation is recorded below; broader F2/F3 acceptance remains pending. Remaining TBD commands are planning placeholders.
+Status: the MCP server entrypoint is `src/mamba/server.py`, with connection configuration, discovery, status types, and SDK lifecycle in `src/mamba/connection.py`, using FastMCP 2 and stdio transport. It exposes `ping`, returning `pong`, read-only `get_vehicle_status`, and information/consolidated selected-field telemetry tools backed by `src/mamba/vehicle_data.py` (MAMBA-26 / MAMBA-27). uv manages dependencies in `pyproject.toml`, resolved versions in `uv.lock`, and the local `.venv`. Optional `--config` startup TOML enables persistent native `mavsdk.asyncio` discovery for one configured system ID (MAMBA-2 / F2). pytest covers configuration, lifecycle, and stdio integration. An explicit `--navigation-config` adds five guarded ArduCopter SITL action tools (MAMBA-3 / F3), backed by `navigation.py` and `safety.py`; ordinary startup retains four tools. Hardware control, production safety enforcement, package build, formatter and linter remain unimplemented. Single-vehicle read-only ArduPilot SITL validation is recorded below; broader F2/F3 acceptance remains pending. Remaining TBD commands are planning placeholders.
 
 ## Environment record to complete
 
@@ -110,3 +110,26 @@ MCP catalog are unchanged; the existing simulation group provides the generator.
 
 `uv run --locked --group simulation pytest -q` passed **112 tests in 19.74s**,
 with the same two upstream Authlib warnings. No formatter/linter is configured.
+
+
+## MAMBA-3 / F3 navigation validation — 2026-11-30
+
+`uv run --locked pytest -q` passed 222 tests in 24.46 s with two upstream
+Authlib deprecation warnings. `git diff --check` passed. Package imports,
+direct-script stdio, four/nine-tool discovery, structured errors, flight-state
+cleanup and native command lifetime are covered. Host execution was approved
+for uv's cache and native stdio/network behavior; no dependency changes were
+required.
+
+The opt-in command below passed against an owned, isolated local quad SITL:
+
+```bash
+uv run --locked --group simulation python tests/simulation/validate_navigation.py \
+  --ardupilot /home/m276186/ardupilot --output /tmp/mamba-navigation-final
+```
+
+Use a new output directory for reproduction. Arm/disarm, 5 m takeoff/land,
+a separate RTL sortie, independent denied-command checks and cleanup passed.
+See [retained evidence and limits](testing/mamba-3-sitl.md) and the
+[navigation runbook](runbooks/navigation.md). Hardware, complete safety,
+production authorization and comprehensive manual override remain pending.

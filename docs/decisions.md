@@ -23,6 +23,9 @@ D01 and D02 are **partially resolved**: the basic server uses Python 3.11+, Fast
 
 No numeric operating limits, approval lifetime, protocol schema, or implementation mechanism is selected by this scaffold.
 
+The simulation-only implementation decisions below select test limits; they do
+not resolve production operating envelopes or authorization requirements.
+
 ## MAMBA-2 / F2 implementation decisions
 
 Native `mavsdk.asyncio` from `mavsdk>=4.0.6,<5` is selected (D03); ArduPilot compatibility still needs SITL evidence. pytest is selected as a dev dependency (D04), with no coverage threshold. Startup `--config` selects a strict TOML definition for one endpoint and required expected system ID (D12). Other discovered IDs never replace the target. Discovery timeout is 10 seconds, retry delay 5 seconds, and polling interval 1 second; these are connection defaults, not reviewed vehicle safety/freshness limits. D12 multi-vehicle isolation and identity assurance remain open. See the [connection runbook](runbooks/connection.md) for evidence and limitations.
@@ -47,3 +50,29 @@ both. Pin Dronecode revision `23cec36751681aa281c1e5ca6b222a07c6c0c002` with
 checksum/licensing. See the [compatibility runbook](runbooks/mavlink-m.md),
 [mapping gaps](mavlink-m-mappings.md), and [acceptance evidence](testing/mamba-28-29-sitl.md).
 The existing MCP tool catalog and ground-station identity are unchanged.
+
+## MAMBA-3 / F3 — simulation-only navigation
+
+D06/D07/D11/D12 are partially resolved for one isolated ArduCopter SITL:
+select five separate action tools, conditional on `--navigation-config`, with
+the default four-tool catalog preserved. Native `ActionAsync` is used behind
+a versioned deterministic simulation policy. Defaults are 1–10 m takeoff,
+20% launch battery, 3 s dynamic update age, 1 s dispatch interval and 10 s
+acknowledgment deadline. These values are test choices, not reviewed hardware
+limits. `flight_state` extends the existing selected telemetry interface.
+
+Commands use private, source-filtered MAVLink callbacks stamped before event-loop
+scheduling, not cached agent-facing results. Home is valid only within its
+connection generation; dynamic required evidence must be recent. Native calls
+are tracked through timeout/cancellation and drained before SDK destruction.
+Conflicts are rejected rather than queued. Results distinguish acknowledgment
+from physical completion and definitive failure from uncertain execution.
+
+An uncertain outcome, post-control link change or unexpected armed mode change
+requires independent operator reconciliation and deliberate process restart.
+This limited mode detection does not resolve D09/F13 comprehensive override.
+Startup profile opt-in is authorization only for the operator-isolated test
+scope; D08/F11 per-operation human authorization remains open. Literal loopback
+is a routing restriction, not simulator authentication or physical isolation.
+D13/F4 durable audit remains open; diagnostic logs go to stderr. See the
+[navigation runbook](runbooks/navigation.md) and [SITL evidence](testing/mamba-3-sitl.md).

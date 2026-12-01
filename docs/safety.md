@@ -1,6 +1,6 @@
 # Safety Design Requirements
 
-Source: proposal §4 and appendix UAV state machine, sequencing, authorization, manual override, payload, and platform-extension features. These are requirements for future implementation, not an operational safety configuration.
+Source: proposal §4 and appendix UAV state machine, sequencing, authorization, manual override, payload, and platform-extension features. These are production safety requirements, not a reviewed hardware configuration. The [MAMBA-3 SITL policy](runbooks/navigation.md) implements a narrow simulation subset of state, transition, timing and source checks; it does not establish full safety acceptance.
 
 ## Required enforcement
 
@@ -26,7 +26,7 @@ Before implementing each supported platform/payload, record:
 - Operating envelope, environmental limitations, timing constraints, and loss-of-connection behavior.
 - Permitted tools per state, manual-control behavior, recovery conditions, and linked test scenarios.
 
-The proposal lists representative UAV states such as disconnected, disarmed, armed, airborne, landing, and emergency/error. These are examples, not a complete validated state model. No transition diagram, environmental threshold, timeout, or executable configuration is established here. USV/UGV models must avoid UAV-only assumptions.
+The proposal lists representative UAV states such as disconnected, disarmed, armed, airborne, landing, and emergency/error. These are examples, not a complete validated state model. The separate MAMBA-3 simulation profile selects a versioned basic command policy and test limits; a complete reviewed production state model, environmental envelope and authorization policy remain open. USV/UGV models must avoid UAV-only assumptions.
 
 ## Authorization and override requirements
 

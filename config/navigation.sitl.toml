@@ -1,0 +1,11 @@
+# Explicit simulation-only opt-in. Use an isolated loopback SITL endpoint;
+# loopback does not prove that a physical vehicle is absent.
+[navigation]
+policy = "arducopter_sitl_v1"
+environment = "sitl"
+takeoff_min_altitude_m = 1.0
+takeoff_max_altitude_m = 10.0
+min_battery_percent = 20.0
+telemetry_max_age_s = 3.0
+min_command_interval_s = 1.0
+command_timeout_s = 10.0

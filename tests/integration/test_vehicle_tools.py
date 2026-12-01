@@ -27,8 +27,8 @@ def test_read_tools_through_mcp(data_sdk, monkeypatch):
             assert tool.annotations.readOnlyHint
             assert tool.inputSchema['required'] == ['fields']
             field_schema = tool.inputSchema['properties']['fields']
-            assert set(field_schema['items']['enum']) == {'position', 'velocity', 'battery', 'gps', 'health'}
-            assert field_schema['minItems'] == 1 and field_schema['maxItems'] == 5
+            assert set(field_schema['items']['enum']) == {'position', 'velocity', 'battery', 'gps', 'health', 'flight_state'}
+            assert field_schema['minItems'] == 1 and field_schema['maxItems'] == 6
             assert field_schema['uniqueItems'] is True
             assert {'system_id', 'readings', 'errors'} <= set(tool.outputSchema['properties'])
 

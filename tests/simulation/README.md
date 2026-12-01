@@ -4,7 +4,12 @@ This manual test checks MCP responsiveness (F1/A01), MAVSDK Drone Connection
 (MAMBA-2 / F2/A02), vehicle information (MAMBA-26), and read-only telemetry
 (MAMBA-27, part of F3 — Basic Tools). It uses a stationary ArduCopter SITL
 vehicle and the Codex CLI or IDE extension as the MCP harness. No arming or
-flight commands are required or exposed by MAMBA.
+flight commands are required or exposed by this default read-only catalog.
+
+Optional MAMBA-3 navigation has a separate
+[flight harness and runbook](../../docs/runbooks/navigation.md). It launches
+its own disposable SITL process and requires a simulation navigation profile;
+it does not change this stationary acceptance procedure.
 
 The procedure is not an automated runner. A successful four-tool smoke check
 was observed on November 9, 2026; the full acceptance sequence below, including

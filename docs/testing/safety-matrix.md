@@ -1,6 +1,6 @@
 # Safety Test Matrix
 
-All scenarios below are planned and unexecuted. Rule IDs reference [safety requirements](../safety.md); feature IDs use appendix numbering. Concrete parameters and validated operating envelopes are TBD.
+Full production acceptance scenarios below remain planned. Narrow MAMBA-3 simulation coverage is recorded after the matrix and does not establish full feature acceptance. Rule IDs reference [safety requirements](../safety.md); feature IDs use appendix numbering. Concrete parameters and validated operating envelopes are TBD.
 
 | Rule | Features / scenarios | Required observations |
 | --- | --- | --- |
@@ -13,3 +13,24 @@ All scenarios below are planned and unexecuted. Rule IDs reference [safety requi
 | S7 — Auditability | F4/F11/F13/F16; A04/A11/A13/A16: success, rejection, execution failure, unwritable log destination | Trace reconstructs requests, decisions, transitions, approvals and outcomes; failures detectable; sensitive authorization material not unnecessarily exposed |
 
 Each negative scenario needs transmission-boundary evidence that the rejected action did not reach MAVSDK or the payload as applicable. Add reviewed platform-specific cases after operating envelopes are defined. No numeric limits or acceptance thresholds are implied by this matrix.
+
+## MAMBA-3 simulation subset
+
+- S1/S2: controlled tests reject missing/stale/inconsistent observations,
+  wrong vehicle/component, unhealthy launch data, unsupported transitions and
+  invalid takeoff heights before SDK dispatch. Command evidence is independent
+  of agent-facing telemetry. Home is generation-scoped; dynamic frame ages use
+  native callback receipt, not authenticated sensor measurement time.
+- S3: tests cover immediate conflict rejection, configured dispatch rate,
+  staged takeoff cancellation/revalidation, native work after timeout and
+  teardown ordering. Acknowledgment is distinct from flight completion.
+- S5: unexpected armed mode changes and post-control link changes latch commands
+  off until restart; this does not cover all manual-control events or establish F13.
+- S6: source and generation tests cover one configured vehicle, not two-vehicle routing.
+- S4/S7: the operator selects an isolated simulation scope; per-operation human
+  approval and durable audit remain unimplemented. Stderr diagnostics are not a
+  production audit trail.
+
+The [SITL record](mamba-3-sitl.md) retains independent command/state observations,
+including rejection of unarmed takeoff and mid-air disarm without corresponding
+flight-command frames. Hardware and full F7/F9/F11/F13/F16 acceptance remain open.
